@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mannie Manuel F. Soriano | Computer Engineer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for professional icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1e272e;
+            --accent: #00b894; 
+            --accent-dark: #00947a;
+            --bg: #f5f6fa;
+            --white: #ffffff;
+            --text-main: #2d3436;
+            --text-light: #636e72;
+            --sidebar-bg: #1e272e;
+            --border: #edf2f7;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg);
+    color: var(--text-main);
+    
+    /* Centering logic */
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; /* Changed from center to flex-start to allow scrolling */
+    min-height: 100vh;       /* Ensures background covers the whole screen */
+    
+    /* Spacing & Reset */
+    margin: 0; 
+    padding: 40px 20px;
+    line-height: 1.5;
+    
+    /* Print Optimization */
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+}
+
+        .resume-wrapper {
+            width: 100%;
+            max-width: 1000px;
+            background: var(--white);
+            display: flex;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: 35%;
+            background-color: var(--sidebar-bg);
+            color: var(--white);
+            padding: 40px 30px;
+        }
+
+        .profile-container {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .profile-pic {
+            width: 150px;
+            height: 150px;
+            border-radius: 20px;
+            object-fit: cover;
+            border: 4px solid var(--accent);
+            margin-bottom: 15px;
+            background-color: #34495e;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .sidebar h2 {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent);
+            margin: 30px 0 15px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sidebar h2::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: rgba(255,255,255,0.1);
+        }
+
+        .info-item {
+            font-size: 0.85rem;
+            margin-bottom: 18px;
+            color: #dcdde1;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .info-item i {
+            color: var(--accent);
+            margin-right: 8px;
+            width: 16px;
+        }
+
+        .info-item strong {
+            color: var(--white);
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .skill-group-label {
+            font-size: 0.7rem;
+            color: #94a3b8;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            font-weight: 700;
+            display: block;
+        }
+
+        .skill-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .skill-tag {
+            background: rgba(255, 255, 255, 0.05);
+            color: #dcdde1;
+            padding: 5px 12px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* MAIN CONTENT */
+        .main-content {
+            width: 65%;
+            padding: 45px 50px;
+        }
+
+        header h1 {
+            font-size: 2.6rem;
+            line-height: 1.1;
+            margin-bottom: 8px;
+            color: var(--primary);
+        }
+
+        header .job-title {
+            color: var(--accent-dark);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-size: 0.9rem;
+            margin-bottom: 35px;
+            display: block;
+        }
+
+        section { margin-bottom: 40px; }
+
+        .section-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            color: var(--primary);
+            gap: 12px;
+        }
+
+        .section-title i { color: var(--accent-dark); }
+
+        .section-title::after {
+            content: "";
+            height: 1px;
+            background: var(--border);
+            flex: 1;
+        }
+
+        .item { 
+            position: relative;
+            padding-left: 20px;
+            border-left: 2px solid var(--border);
+            margin-bottom: 25px; 
+            margin-left: 10px;
+        }
+
+        .item::before {
+            content: "";
+            position: absolute;
+            left: -7px;
+            top: 5px;
+            width: 12px;
+            height: 12px;
+            background: var(--white);
+            border: 2px solid var(--accent);
+            border-radius: 50%;
+        }
+
+        .item-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 5px; }
+        .item-title { font-weight: 700; font-size: 1.1rem; }
+        .item-date { font-size: 0.75rem; font-weight: 700; color: var(--text-light); background: #f1f2f6; padding: 2px 10px; border-radius: 10px; white-space: nowrap; }
+        .item-sub { color: var(--accent-dark); font-weight: 600; font-size: 0.95rem; margin-bottom: 10px; }
+        .item-desc { font-size: 0.9rem; color: var(--text-light); line-height: 1.6; text-align: justify; }
+
+        /* PROJECTS */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .project-card {
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            transition: 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-card:hover { 
+            border-color: var(--accent); 
+            transform: translateY(-4px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        }
+
+        .project-card h4 { 
+            font-size: 0.95rem; 
+            margin-bottom: 8px; 
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .project-card p { 
+            font-size: 0.85rem; 
+            color: var(--text-light); 
+            line-height: 1.5;
+            margin-bottom: 12px;
+            flex-grow: 1;
+        }
+
+        .tech-tag {
+            font-size: 0.65rem;
+            background: #f1f2f6;
+            color: var(--text-light);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        .tag-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+
+        @media (max-width: 850px) {
+            .resume-wrapper { flex-direction: column; }
+            .sidebar, .main-content { width: 100%; }
+            .projects-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="resume-wrapper">
+        <aside class="sidebar">
+            <div class="profile-container">
+                <img src="profilepic.jpg" alt="Mannie Manuel F. Soriano" class="profile-pic">
+            </div>
+
+            <h2>Contact Info</h2>
+            <div class="info-item">
+                <strong><i class="fas fa-envelope"></i> Email</strong>
+                manniemanuelsoriano@gmail.com
+            </div>
+            <div class="info-item">
+                <strong><i class="fas fa-phone"></i> Phone</strong>
+                +63 969 499 1183
+            </div>
+            <div class="info-item">
+                <strong><i class="fas fa-map-marker-alt"></i> Address</strong>
+                Mapandan, Pangasinan
+            </div>
+            <div class="info-item">
+                <strong><i class="fas fa-birthday-cake"></i> Birthdate</strong>
+                March 08, 2005
+            </div>
+
+            <h2>Hard Skills</h2>
+            <span class="skill-group-label">Hardware & Engineering</span>
+            <div class="skill-container">
+                <span class="skill-tag">Arduino</span>
+                <span class="skill-tag">Circuit Design</span>
+                <span class="skill-tag">PC Hardware</span>
+                <span class="skill-tag">IoT Systems</span>
+            </div>
+            
+            <span class="skill-group-label">Software & Systems</span>
+            <div class="skill-container">
+                <span class="skill-tag">C++ / Embedded C</span>
+                <span class="skill-tag">Network Auditing</span>
+            </div>
+
+            <h2>Soft Skills</h2>
+            <div class="skill-container">
+                <span class="skill-tag">Analytical Thinking</span>
+                <span class="skill-tag">Problem Solving</span>
+                <span class="skill-tag">Resource Management</span>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header>
+                <h1>Mannie Manuel<br>F. Soriano</h1>
+                <span class="job-title">Computer Engineering Student & Hardware Technician</span>
+            </header>
+
+            <section>
+                <div class="section-title"><i class="fas fa-graduation-cap"></i> Education</div>
+                <div class="item">
+                    <div class="item-header">
+                        <span class="item-title">Bachelor of Science in Computer Engineering</span>
+                        <span class="item-date">2023 — Present</span>
+                    </div>
+                    <div class="item-sub">Universidad de Dagupan</div>
+                    <p class="item-desc">Focusing on digital logic circuits and hardware-software co-design, studying the intersection of high-level programming and physical computing.</p>
+                </div>
+            </section>
+
+            <section>
+                <div class="section-title"><i class="fas fa-briefcase"></i> Experience</div>
+                <div class="item">
+                    <div class="item-header">
+                        <span class="item-title">Freelance Hardware Technician</span>
+                        <span class="item-date">2023 — Present</span>
+                    </div>
+                    <div class="item-sub">Independent Contractor</div>
+                    <p class="item-desc">Troubleshooting complex hardware failures, performing component-level diagnostics, and building custom PC configurations tailored for high-performance computing needs.</p>
+                </div>
+            </section>
+
+            <section>
+                <div class="section-title"><i class="fas fa-microchip"></i> Technical Projects</div>
+                <div class="projects-grid">
+                    <div class="project-card">
+                        <h4><i class="fas fa-robot"></i> SMARS Robotics</h4>
+                        <p>Autonomous modular robot system featuring ultrasonic sensor integration for obstacle avoidance.</p>
+                        <div class="tag-container"><span class="tech-tag">Arduino</span><span class="tech-tag">Sensors</span></div>
+                    </div>
+                    
+                    <div class="project-card">
+                        <h4><i class="fas fa-wifi"></i> Network Toolkit</h4>
+                        <p>Specialized hardware device designed for auditing and testing wireless protocols.</p>
+                        <div class="tag-container"><span class="tech-tag">Networking</span><span class="tech-tag">Security</span></div>
+                    </div>
+
+                    <div class="project-card">
+                        <h4><i class="fas fa-cloud-sun"></i> Mini Weather Station</h4>
+                        <p>IoT system capturing real-time humidity and temperature via DHT sensors with data logging.</p>
+                        <div class="tag-container"><span class="tech-tag">IoT</span><span class="tech-tag">Embedded C</span></div>
+                    </div>
+
+                    <div class="project-card">
+                        <h4><i class="fas fa-gamepad"></i> Mini Arcade</h4>
+                        <p>Embedded gaming console with custom logic, interrupt-driven controls, and integrated display.</p>
+                        <div class="tag-container"><span class="tech-tag">Logic Design</span><span class="tech-tag">UI</span></div>
+                    </div>
+
+                    <!-- Full description preserved here -->
+                    <div class="project-card" style="grid-column: span 2;">
+                        <h4><i class="fas fa-hand-sparkles"></i> Bio-T Hand</h4>
+                        <p>Developed a 3D-printed biotechnological prosthetic hand prototype. Integrated <b>servo motors and sensor-based control</b> to replicate human finger articulation and grip patterns for assistive technology applications.</p>
+                        <div class="tag-container">
+                            <span class="tech-tag">Biotech</span>
+                            <span class="tech-tag">Servo Motors</span>
+                            <span class="tech-tag">3D Design</span>
+                            <span class="tech-tag">Control Systems</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+</body>
+</html>
